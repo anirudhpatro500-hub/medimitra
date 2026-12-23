@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner Login | MEDIMITRA Store</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"><link rel="icon" type="image/png" href="/MEDIMITRA-STORE/assets/images/logo-icon.png"></head><body>
+<div class="topbar"><div class="wrap"><span>🏪 MEDIMITRA Pharmacy Owner Portal · DEMO</span><span>Har Dawai, Aapke Kareeb</span></div></div>
+<header class="site"><div class="wrap nav"><a class="logo" href="../index.html"><img class="logo-img" src="/MEDIMITRA-STORE/assets/images/logo-icon.png" alt="MEDIMITRA logo"><span>MEDIMITRA<small>Pharmacy Owner Portal</small></span></a>
+<nav class="navlinks" style="display:flex"><a href="onboarding.html">Onboarding</a><a href="store-registration.html">Register Pharmacy</a><a class="btn btn-primary btn-sm" href="login.html">Owner Login</a></nav></div></header>
+<main class="wrap" style="padding:36px 20px 60px">
+<div class="card form-card"><div style="text-align:center;font-size:48px">🏪</div><h1 style="font-size:2rem;text-align:center">Pharmacy Owner Login</h1>
+<div class="alert alert-amber" style="text-align:center"><b>DEMO ACCESS</b><br>Mobile: <b>9999999999</b> · Demo OTP: <b>123456</b><br><span class="small">Not real authentication. No SMS is sent.</span></div>
+<label>Mobile number</label><input id="storeMobile" maxlength="10" placeholder="9999999999" value="9999999999">
+<button class="btn btn-primary btn-lg" style="width:100%;margin-top:14px" onclick="document.querySelector('#otpBox').style.display='block';toast('Demo OTP: 123456')">Request OTP (Demo)</button>
+<div id="otpBox" style="display:none"><label>Enter OTP</label><input id="storeOtp" maxlength="6" placeholder="123456">
+<button class="btn btn-dark btn-lg" style="width:100%;margin-top:12px" onclick="storeLogin()">Verify & Open Dashboard</button></div>
+<p class="small muted" style="text-align:center">New pharmacy? <a href="store-registration.html">Register here</a></p></div>
+<script>function storeLogin(){if(document.querySelector('#storeMobile').value.trim()!=='9999999999'){toast('Demo mobile is 9999999999');return}
+if(document.querySelector('#storeOtp').value.trim()!=='123456'){toast('Demo OTP is 123456');return}
+localStorage.setItem('mm_store_user','demo');toast('Welcome! Opening dashboard…');setTimeout(()=>location.href='dashboard.html',700)}</script>
+</main><script src="../js/main.js"></script></body></html>

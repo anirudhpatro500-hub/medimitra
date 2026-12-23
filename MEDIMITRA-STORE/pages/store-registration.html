@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register Pharmacy | MEDIMITRA Store</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"><link rel="icon" type="image/png" href="/MEDIMITRA-STORE/assets/images/logo-icon.png"></head><body>
+<div class="topbar"><div class="wrap"><span>🏪 MEDIMITRA Pharmacy Owner Portal · DEMO</span><span>Har Dawai, Aapke Kareeb</span></div></div>
+<header class="site"><div class="wrap nav"><a class="logo" href="../index.html"><img class="logo-img" src="/MEDIMITRA-STORE/assets/images/logo-icon.png" alt="MEDIMITRA logo"><span>MEDIMITRA<small>Pharmacy Owner Portal</small></span></a>
+<nav class="navlinks" style="display:flex"><a href="onboarding.html">Onboarding</a><a href="store-registration.html">Register Pharmacy</a><a class="btn btn-primary btn-sm" href="login.html">Owner Login</a></nav></div></header>
+<main class="wrap" style="padding:36px 20px 60px">
+<h1 style="font-size:2.4rem">Register Your Pharmacy</h1><p class="muted">Multi-step demo registration. Documents stay in your browser — nothing is uploaded or legally verified.</p>
+<div class="steps"><div class="step on" id="s1"></div><div class="step" id="s2"></div><div class="step" id="s3"></div></div>
+<form class="card" id="regForm">
+<div class="reg-step" data-step="1"><h3>Step 1 · Owner & Pharmacy</h3>
+<label>Owner full name *</label><input required id="rOwner" placeholder="Your name"><label>Pharmacy name *</label><input required id="rPharm" placeholder="MedCare Pharmacy">
+<label>Mobile *</label><input required pattern="[6-9][0-9]{9}" placeholder="9876543210"><label>Email</label><input type="email" placeholder="owner@example.com">
+<label>Business type</label><select><option>Retail Pharmacy</option><option>Chain / Multi-branch</option><option>Hospital Pharmacy</option></select></div>
+<div class="reg-step" data-step="2" style="display:none"><h3>Step 2 · Address & Licence</h3>
+<label>Pharmacy address *</label><input required placeholder="Street, area"><label>State</label><input value="Odisha"><label>District</label><input value="Khordha">
+<label>PIN code *</label><input required pattern="[0-9]{6}" placeholder="751007"><label>Drug licence number (sample)</label><input placeholder="DL-XXXXX/2026">
+<label>Upload licence / documents (local preview only)</label><input type="file" multiple onchange="toast('Files selected locally — not uploaded anywhere')"></div>
+<div class="reg-step" data-step="3" style="display:none"><h3>Step 3 · Review</h3><div id="reviewBox" class="alert alert-green"></div>
+<label style="font-weight:400"><input type="checkbox" required style="width:auto"> I confirm these are demo details and accept Terms & Privacy Policy.</label></div>
+<div class="actions" style="margin-top:18px"><button type="button" class="btn btn-outline" id="regBack" onclick="regStep(-1)">← Back</button>
+<button type="button" class="btn btn-primary" id="regNext" onclick="regStep(1)">Next →</button></div>
+<div class="form-out"></div></form>
+<script>let cur=1;function regStep(d){const form=document.querySelector('#regForm');
+ if(d>0&&cur<3){const step=form.querySelector(`[data-step="${cur}"]`);for(const el of step.querySelectorAll('[required]'))if(!el.value.trim()){el.focus();toast('Please fill required fields');return}}
+ if(d>0&&cur===3){if(!form.checkValidity()){form.reportValidity();return}
+   form.querySelector('.form-out').innerHTML='<div class="alert alert-green">✅ Demo registration submitted! Status: <b>Pending verification (demo)</b>. No real verification has happened.</div>';
+   setTimeout(()=>location.href='verification-status.html',1400);return}
+ cur=Math.min(3,Math.max(1,cur+d));
+ form.querySelectorAll('.reg-step').forEach(s=>s.style.display=+s.dataset.step===cur?'block':'none');
+ [1,2,3].forEach(i=>document.querySelector('#s'+i).classList.toggle('on',i<=cur));
+ document.querySelector('#regNext').textContent=cur===3?'Submit Registration (Demo)':'Next →';
+ if(cur===3)document.querySelector('#reviewBox').innerHTML='<b>'+esc(document.querySelector('#rPharm').value||'Your Pharmacy')+'</b><br>Owner: '+esc(document.querySelector('#rOwner').value||'—')+'<br>Status after submit: Pending verification (demo)'}</script>
+</main><script src="../js/main.js"></script></body></html>
