@@ -1,0 +1,2 @@
+/* components rules are included in style.css for reliable file:// loading. This file keeps the requested structure. */
+@import url("style.css");
