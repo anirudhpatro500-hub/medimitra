@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Healthcare help, just one click away | MEDIMITRA</title><meta name="description" content="Find nearby pharmacies, search medicines and get assistance, anytime in India."><meta property="og:title" content="Healthcare help, just one click away | MEDIMITRA"><meta property="og:description" content="Find nearby pharmacies, search medicines and get assistance, anytime in India.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23064E3B'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white'>✚</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/MEDIMITRA/css/style.css"></head><body><div class="topbar"><div class="wrap"><span>🇮🇳 India's Trusted Healthcare Companion · <b>DEMO</b> — sample data</span><span>Medical emergency? <a href="tel:112" style="color:#fff;font-weight:900">Call 112</a></span></div></div>
+<header class="site"><div class="wrap nav"><a class="logo" href="/MEDIMITRA/index.html"><img class="logo-img" src="/MEDIMITRA/assets/images/logo-icon.png" alt="MEDIMITRA logo"><span>MEDIMITRA<small>Har Dawai, Aapke Kareeb</small></span></a>
+<button id="hamburger" class="btn hamburger" aria-label="Open menu">☰ Menu</button>
+<nav class="navlinks" id="navlinks" aria-label="Main"><a href="/MEDIMITRA/index.html" data-i18n="home" class="active">Home</a><a href="/MEDIMITRA/pages/medicine-search.html" data-i18n="med" class="">Find Medicines</a><a href="/MEDIMITRA/pages/nearby-pharmacies.html" data-i18n="near" class="">Nearby Pharmacies</a><a href="/MEDIMITRA/pages/emergency.html" data-i18n="emg" class="">Emergency Help</a><a href="/MEDIMITRA/pages/how-it-works.html" data-i18n="how" class="">How It Works</a><a href="/MEDIMITRA/pages/login.html" data-i18n="login" class="">Login / My Account</a>
+<select class="langSel" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option><option value="or">ଓଡ଼ିଆ</option></select>
+<button class="btn btn-sm" onclick="toggleEasy()">Aa Make Text Bigger</button>
+<a class="btn btn-red btn-sm" href="/MEDIMITRA/pages/emergency.html">🚨 Emergency</a></nav></div></header><main>
+<section class="hero"><div class="wrap hero-grid"><div>
+<span class="eyebrow">📍 Bhubaneswar · Demo launching city</span>
+<h1 data-i18n="hero">Healthcare help, just one click away.</h1>
+<p class="lead"><b>Your Health. Your Neighbourhood. One Connection.</b><br>Find nearby pharmacies, search medicines, and connect with the right pharmacy when you need help — anytime in India.</p>
+<form class="searchbar" onsubmit="event.preventDefault();location.href='/MEDIMITRA/pages/medicine-search.html?q='+encodeURIComponent(document.querySelector('#homeQ').value)">
+<input id="homeQ" placeholder="Search medicines or pharmacies… e.g. Paracetamol, Dolo 650" aria-label="Search medicines">
+<button class="btn" type="button" onclick="voiceSearch('homeQ')">🎙 Voice</button><button class="btn btn-primary" data-i18n="search">Search</button></form>
+<div class="chips"><span class="muted small">Popular:</span><button class="chip" onclick="location.href='/MEDIMITRA/pages/medicine-search.html?q=Paracetamol'">Paracetamol</button><button class="chip" onclick="location.href='/MEDIMITRA/pages/medicine-search.html?q=Dolo'">Dolo 650</button><button class="chip" onclick="location.href='/MEDIMITRA/pages/medicine-search.html?q=Cetirizine'">Cetirizine</button><button class="chip" onclick="location.href='/MEDIMITRA/pages/medicine-search.html?q=ORS'">ORS</button></div>
+<div class="actions" style="margin-top:18px"><a class="btn btn-red btn-lg" href="/MEDIMITRA/pages/emergency.html" data-i18n="emgBtn">🚨 Find Emergency Pharmacy</a>
+<button class="btn btn-outline btn-lg" onclick="useLocation();document.querySelector('#nearby').scrollIntoView({behavior:'smooth'})">📍 Use My Location</button></div>
+<p id="locStatus"></p>
+<p class="small muted">✔ Nearby pharmacies &nbsp; ✔ Easy medicine discovery &nbsp; ✔ Direct pharmacy contact &nbsp; ✔ No login for emergency</p>
+</div><div class="hero-photo-wrap">
+<img class="hero-photo" src="/MEDIMITRA/assets/images/hero/pharmacist-family.webp" alt="Pharmacist handing medicine to a family at a neighbourhood pharmacy counter">
+<div class="float-card float-b"><span style="font-size:22px">💊</span><div><b>Dolo 650</b><small>Available nearby · call to confirm</small></div></div>
+<div class="float-card float-a"><span class="dot"></span><div><b>MedCare Pharmacy · Open Now</b><small>1.2 km away · Saheed Nagar</small></div><a class="btn btn-primary btn-sm" href="tel:+919876543210">📞 Call</a></div>
+</div></div>
+<div class="wrap"><div class="stats-strip">
+<div class="stat"><b>24×7</b><span class="muted small">Emergency guidance</span></div>
+<div class="stat"><b>4 Languages</b><span class="muted small">English · हिन्दी · मराठी · ଓଡ଼ିଆ</span></div>
+<div class="stat"><b>No Login</b><span class="muted small">For emergency search</span></div>
+<div class="stat"><b>1 Tap</b><span class="muted small">To call a pharmacy</span></div>
+</div></div></section>
+
+<section class="block"><div class="wrap"><h2>How can we help you?</h2><p class="muted">Large, simple options — made for everyone, including elderly users.</p>
+<div class="grid grid-4" style="margin-top:20px">
+<a class="card" href="/MEDIMITRA/pages/emergency.html"><div class="icon red">🚨</div><h3>Emergency Pharmacy Finder</h3><p class="muted">No login. No OTP. Find & call nearby pharmacies in seconds.</p><b>Open →</b></a>
+<a class="card" href="/MEDIMITRA/pages/medicine-search.html"><div class="icon">💊</div><h3>Search Medicines</h3><p class="muted">Search by brand, generic name or category.</p><b>Search →</b></a>
+<a class="card" href="/MEDIMITRA/pages/nearby-pharmacies.html"><div class="icon">🏪</div><h3>Find Nearby Pharmacies</h3><p class="muted">Discover trusted stores near your area or PIN code.</p><b>Explore →</b></a>
+<a class="card" href="/MEDIMITRA/pages/ai-assistant.html"><div class="icon">🎙️</div><h3>Ask MEDIMITRA Assistant</h3><p class="muted">Speak or type in your language. Hindi, Marathi, Odia, English.</p><b>Ask →</b></a>
+</div>
+<div class="alert alert-red" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center"><div><b>Need a pharmacy urgently?</b><br><span>Find nearby pharmacies in seconds.</span></div><a class="btn btn-red" href="/MEDIMITRA/pages/emergency.html">Find Nearby Pharmacies →</a><div>For Medical Emergency<br><a href="tel:112" style="font-size:1.6rem;font-weight:900;color:var(--red)">📞 Call 112</a></div></div>
+</div></section>
+
+
+<section class="block"><div class="wrap hero-grid">
+<div><span class="eyebrow">📱 The MEDIMITRA App Experience</span>
+<h2 style="margin-top:14px">Designed like a real app.<br>Simple enough for everyone.</h2>
+<p class="lead">Big buttons, clear words, voice search and one-tap calling — built for elderly users, first-time smartphone users and anyone in a hurry.</p>
+<ul class="feature-list">
+<li>🚨 <span><b>Emergency first</b> — nearby pharmacies without login or OTP.</span></li>
+<li>🎙️ <span><b>Speak, don't type</b> — ask in Hindi, Marathi, Odia or English.</span></li>
+<li>💊 <span><b>Brand or generic</b> — search Dolo, Crocin or Paracetamol.</span></li>
+<li>📞 <span><b>Call & confirm</b> — stock status with last-updated time.</span></li>
+<li>♥ <span><b>Save favourites</b> — your family pharmacies, one tap away.</span></li>
+</ul>
+<div class="actions"><a class="btn btn-primary btn-lg" href="/MEDIMITRA/pages/emergency.html">Try Emergency Finder</a><a class="btn btn-outline btn-lg" href="/MEDIMITRA/pages/ai-assistant.html">Talk to Assistant</a></div>
+</div>
+<div class="phone-wrap"><div class="phone"><div class="phone-screen">
+<div class="phone-notch"></div>
+<div class="app-head"><span class="app-logo" style="display:flex;align-items:center;gap:6px"><img src="/MEDIMITRA/assets/images/logo-icon.png" alt="" style="height:30px;width:auto">MEDI<span>MITRA</span></span><span class="badge">📍 Bhubaneswar</span></div>
+<div class="app-body">
+<div class="app-hello">Healthcare help,<br>just one click away.</div>
+<div class="small muted">Har Dawai, Aapke Kareeb</div>
+<div class="app-search"><span>🔍 Search medicines…</span><span>🎙️</span></div>
+<div class="app-emg">🚨 Find Emergency Pharmacy<br><small style="font-weight:600">No login · No OTP</small></div>
+<div class="app-grid">
+<div class="app-tile"><i>💊</i>Find Medicine</div><div class="app-tile"><i>🏪</i>Find Pharmacy</div>
+<div class="app-tile"><i>🎙️</i>AI Assistant</div><div class="app-tile"><i>💚</i>Get Assistance</div></div>
+<b style="color:var(--forest)">Nearby Pharmacies</b>
+<div class="app-pharm"><div class="thumb">✚</div><div><b>MedCare Pharmacy</b><br><small class="muted">1.2 km · <span style="color:var(--emerald);font-weight:800">Open Now</span></small></div><span class="app-call">📞 Call</span></div>
+<div class="app-pharm"><div class="thumb">✚</div><div><b>Swasthya Mitra</b><br><small class="muted">2.5 km · Stock: Available</small></div><span class="app-call">📞 Call</span></div>
+</div>
+<div class="app-nav"><b>🏠<br>Home</b><span>🔍<br>Search</span><span>♥<br>Favourites</span><span>👤<br>Account</span></div>
+</div></div></div></div></section>
+<section class="block" id="nearby" style="background:#fff"><div class="wrap"><div style="display:flex;justify-content:space-between;flex-wrap:wrap"><div><h2>📍 Nearby Pharmacies</h2><p class="muted">Sample listings for demo — always call to confirm stock before travelling.</p></div><a class="btn btn-outline" href="/MEDIMITRA/pages/nearby-pharmacies.html">View all →</a></div>
+<div class="grid grid-2" id="pharmacyList" data-base="pages/" style="margin-top:18px"></div></div></section>
+
+<section class="block"><div class="wrap"><h2>How MEDIMITRA works</h2><div class="grid grid-3" style="margin-top:18px">
+<div class="card"><div class="icon">1️⃣</div><h3>Search or select your need</h3><p class="muted">Type, speak, or tap Emergency — no technical knowledge needed.</p></div>
+<div class="card"><div class="icon">2️⃣</div><h3>Discover nearby pharmacies</h3><p class="muted">See distance, hours, phone and last-updated stock status.</p></div>
+<div class="card"><div class="icon">3️⃣</div><h3>Contact the pharmacy directly</h3><p class="muted">One tap to call and confirm availability before you travel.</p></div></div>
+
+<div class="card" style="margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:20px" id="assistantTeaser"><div><h2>Not sure what to search? Just tell us.</h2>
+<p class="muted">नमस्ते! मैं MEDIMITRA Assistant हूँ। आप कैसे मदद चाहेंगे?</p>
+<div class="chips"><a class="chip" href="/MEDIMITRA/pages/ai-assistant.html">पास में दवा की दुकान बताओ</a><a class="chip" href="/MEDIMITRA/pages/ai-assistant.html">मुझे दवा खोजनी है</a><a class="chip" href="/MEDIMITRA/pages/ai-assistant.html">112 की जानकारी दो</a></div>
+<div class="actions"><a class="btn btn-primary btn-lg" href="/MEDIMITRA/pages/ai-assistant.html">🎙 Talk to Assistant</a></div></div>
+<div class="chat-mock" aria-label="MEDIMITRA assistant chat preview">
+<div class="chat-row"><img class="chat-avatar-img" src="/MEDIMITRA/assets/images/logo-icon.png" alt="MEDIMITRA Assistant"><div class="bubble">नमस्ते! मैं <b>MEDIMITRA Assistant</b> हूँ।<br>आप कैसे मदद चाहेंगे?</div></div>
+<div class="chat-row"><div class="bubble me">पास में दवा की दुकान बताओ 🙏</div></div>
+<div class="chat-row"><img class="chat-avatar-img" src="/MEDIMITRA/assets/images/logo-icon.png" alt="MEDIMITRA Assistant"><div class="bubble">आपके पास <b>MedCare Pharmacy</b> है — 1.2 km, अभी खुली है।<br><span class="badge" style="margin-top:7px">📞 Call to confirm stock</span></div></div>
+<div class="chat-row"><div class="bubble me">Dolo 650 मिलेगा?</div></div>
+<div class="chat-row"><img class="chat-avatar-img" src="/MEDIMITRA/assets/images/logo-icon.png" alt="MEDIMITRA Assistant"><div class="bubble">Sample stock shows <b>available nearby</b>. Please call the pharmacy to confirm before travelling. 💚</div></div>
+<div class="app-search" style="margin:14px 0 0"><span>Type or speak…</span><span>🎙️</span></div>
+</div></div>
+
+<div class="grid grid-2" style="margin-top:22px">
+<div class="card" style="background:var(--forest);color:#fff"><h2 style="color:#fff">Own a Pharmacy? Join MEDIMITRA.</h2><p>Get discovered by nearby customers, manage medicines & stock, and receive enquiries.</p><a class="btn" style="background:#fff" href="/MEDIMITRA-STORE/index.html">Register Your Pharmacy →</a><p class="small">Opens the Pharmacy Owner Portal demo.</p></div>
+<div class="card"><h3>🛡️ Your Safety, Our Priority</h3><ul><li>Pharmacy information may change — confirm stock directly.</li><li>MEDIMITRA does not diagnose or replace medical professionals.</li><li>Prescription medicines may require a valid prescription.</li><li>For immediate emergencies, call <b>112</b>.</li></ul>
+<p class="small muted">🔒 Your data is safe & secure · Trusted by families · 24×7 emergency guidance</p></div></div>
+</div></section>
+</main><footer class="site"><div class="wrap foot-grid">
+<div><h3 style="color:#fff">✚ MEDIMITRA</h3><p>Har Dawai, Aapke Kareeb.<br>Find nearby pharmacies, search medicines and contact pharmacies directly.</p><p class="small">Demo only — sample listings. Not a government platform. Stock/hours must be confirmed with the pharmacy.</p></div>
+<div><h4>Explore</h4><p><a href="/MEDIMITRA/pages/medicine-search.html">Find Medicines</a><br><a href="/MEDIMITRA/pages/nearby-pharmacies.html">Nearby Pharmacies</a><br><a href="/MEDIMITRA/pages/emergency.html">Emergency Help</a><br><a href="/MEDIMITRA/pages/ai-assistant.html">AI Assistant</a></p></div>
+<div><h4>Company</h4><p><a href="/MEDIMITRA/pages/about.html">About</a><br><a href="/MEDIMITRA/pages/contact.html">Contact & Feedback</a><br><a href="/MEDIMITRA/pages/how-it-works.html">How It Works</a><br><a href="/MEDIMITRA-STORE/index.html">Own a Pharmacy? Join →</a></p></div>
+<div><h4>Legal & Safety</h4><p><a href="/MEDIMITRA/pages/privacy-policy.html">Privacy Policy</a><br><a href="/MEDIMITRA/pages/terms.html">Terms</a><br><a href="tel:112">Emergency: Call 112</a></p><p class="small">© 2026 MEDIMITRA (demo)</p></div>
+</div></footer><div class="sticky-emergency"><a href="/MEDIMITRA/pages/emergency.html">🚨 Find Emergency Pharmacy — No Login</a></div><script src="/MEDIMITRA/data/demo-medicines.js"></script><script src="/MEDIMITRA/data/demo-pharmacies.js"></script><script src="/MEDIMITRA/data/demo-categories.js"></script><script src="/MEDIMITRA/js/api.js"></script><script src="/MEDIMITRA/js/main.js"></script></body></html>
